@@ -1,0 +1,19 @@
+@startuml
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam dpi 110
+hide empty description
+title Состояния объекта Project (UC06, UC08)
+[*] --> PLANNED : createProject()
+PLANNED --> RUNNING : start()
+RUNNING --> SUSPENDED : suspend()
+SUSPENDED --> RUNNING : resume()
+RUNNING --> FINISHED : finish()
+PLANNED --> CANCELLED : cancel()
+RUNNING --> CANCELLED : cancel()
+SUSPENDED --> CANCELLED : cancel()
+PLANNED : addParticipant() разрешён
+RUNNING : addParticipant() разрешён
+FINISHED --> [*]
+CANCELLED --> [*]
+@enduml

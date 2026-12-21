@@ -1,0 +1,197 @@
+@startuml
+' Сгенерировано tools/ReverseEngineer.java по коду
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam dpi 110
+hide empty members
+class AdministrativeEmployee {
+  +AdministrativeEmployee(ssNo : int, name : String, email : String)
+  +getPosition() : String
+}
+class Check {
+  -Check()
+  ~{static} email(value : String) : String
+  ~{static} text(value : String, field : String) : String
+}
+class ConsoleApp {
+  -{static} MENU : String
+  -university : University
+  -in : Scanner
+  +ConsoleApp()
+  -ask(prompt : String) : String
+  -askDate(prompt : String) : LocalDate
+  -askHours(prompt : String) : float
+  -askInt(prompt : String) : int
+  -execute(command : int) : void
+  -hire() : void
+  -loadExample() : void
+  +{static} main(args : String[]) : void
+  +run() : void
+}
+class Course {
+  -id : int
+  -name : String
+  -hours : float
+  -lecturers : Set<Lecturer>
+  ~Course(id : int, name : String, hours : float)
+  ~addLecturer(lecturer : Lecturer) : void
+  +getHours() : float
+  +getId() : int
+  +getLecturers() : Set<Lecturer>
+  +getName() : String
+}
+abstract class Employee {
+  -{static} counter : int
+  -ssNo : int
+  -name : String
+  -email : String
+  #Employee(ssNo : int, name : String, email : String)
+  ~{static} countHired() : void
+  +{static} getCounter() : int
+  +getEmail() : String
+  +getName() : String
+  +{abstract} getPosition() : String
+  +getSsNo() : int
+}
+class Faculty {
+  -name : String
+  -dean : Employee
+  -institutes : List<Institute>
+  ~Faculty(name : String, dean : Employee)
+  ~createInstitute(instituteName : String, address : String) : Institute
+  +getDean() : Employee
+  +getInstitutes() : List<Institute>
+  +getName() : String
+  ~setDean(dean : Employee) : void
+}
+class Institute {
+  -name : String
+  -address : String
+  -faculty : Faculty
+  -associates : Set<ResearchAssociate>
+  ~Institute(name : String, address : String, faculty : Faculty)
+  ~addAssociate(associate : ResearchAssociate) : void
+  +getAddress() : String
+  +getAssociates() : Set<ResearchAssociate>
+  +getFaculty() : Faculty
+  +getName() : String
+}
+class Lecturer {
+  +{static} MAX_WEEKLY_LOAD : float
+  -courses : Set<Course>
+  +Lecturer(ssNo : int, name : String, email : String, fieldOfStudy : String, institute : Institute)
+  ~addCourse(course : Course) : void
+  ~checkCanTeach(course : Course) : void
+  +getCourses() : Set<Course>
+  +getPosition() : String
+  +getWeeklyLoad() : float
+}
+class Participation {
+  -associate : ResearchAssociate
+  -project : Project
+  -hours : int
+  ~Participation(associate : ResearchAssociate, project : Project, hours : int)
+  +getAssociate() : ResearchAssociate
+  +getHours() : int
+  +getProject() : Project
+}
+class Project {
+  -name : String
+  -start : LocalDate
+  -end : LocalDate
+  -status : ProjectStatus
+  -participations : List<Participation>
+  ~Project(name : String, start : LocalDate, end : LocalDate)
+  ~addParticipant(associate : ResearchAssociate, hours : int) : Participation
+  ~cancel() : void
+  -changeStatus(target : ProjectStatus, allowed : ProjectStatus[]) : void
+  ~finish() : void
+  +getEnd() : LocalDate
+  +getName() : String
+  +getParticipations() : List<Participation>
+  +getStart() : LocalDate
+  +getStatus() : ProjectStatus
+  +getTotalHours() : int
+  ~resume() : void
+  ~start() : void
+  ~suspend() : void
+}
+enum ProjectStatus {
+  PLANNED
+  RUNNING
+  SUSPENDED
+  FINISHED
+  CANCELLED
+  -title : String
+  +getTitle() : String
+}
+class ResearchAssociate {
+  -fieldOfStudy : String
+  -institutes : Set<Institute>
+  -participations : List<Participation>
+  +ResearchAssociate(ssNo : int, name : String, email : String, fieldOfStudy : String, institute : Institute)
+  ~addInstitute(institute : Institute) : void
+  ~addParticipation(participation : Participation) : void
+  +getFieldOfStudy() : String
+  +getInstitutes() : Set<Institute>
+  +getParticipations() : List<Participation>
+  +getPosition() : String
+}
+class University {
+  -name : String
+  -employees : Map<Integer, Employee>
+  -faculties : Map<String, Faculty>
+  -institutes : Map<String, Institute>
+  -projects : Map<String, Project>
+  -courses : Map<Integer, Course>
+  +University(name : String)
+  +addInstitute(facultyName : String, instituteName : String, address : String) : void
+  +addParticipation(projectName : String, ssNo : int, hours : int) : void
+  +appointDean(facultyName : String, ssNo : int) : void
+  +assignLecturer(courseId : int, ssNo : int) : void
+  +attachToInstitute(ssNo : int, instituteName : String) : void
+  +changeProjectStatus(projectName : String, action : int) : String
+  -checkFreeInstitute(instituteName : String) : void
+  -checkFreeNumber(ssNo : int) : void
+  +createCourse(id : int, courseName : String, hours : float, lecturerSsNo : int) : void
+  +createFaculty(facultyName : String, deanSsNo : int, instituteName : String, address : String) : void
+  +createProject(projectName : String, start : LocalDate, end : LocalDate, ssNo : int, hours : int) : void
+  -findAssociate(ssNo : int) : ResearchAssociate
+  -findCourse(id : int) : Course
+  -findEmployee(ssNo : int) : Employee
+  -findFaculty(facultyName : String) : Faculty
+  -findFreeDean(ssNo : int) : Employee
+  -findInstitute(instituteName : String) : Institute
+  -findLecturer(ssNo : int) : Lecturer
+  -findProject(projectName : String) : Project
+  +findViolations() : List<String>
+  +getNumberOfEmployees() : int
+  +getReport() : String
+  +hireAdministrative(ssNo : int, fullName : String, email : String) : void
+  +hireAssociate(ssNo : int, fullName : String, email : String, field : String, instituteName : String) : void
+  +hireLecturer(ssNo : int, fullName : String, email : String, field : String, instituteName : String) : void
+  +isEmpty() : boolean
+  -register(employee : Employee) : void
+}
+Employee <|-- AdministrativeEmployee
+ConsoleApp --> "1" University : university
+Course --> "*" Lecturer : lecturers
+Faculty --> "1" Employee : dean
+Faculty --> "*" Institute : institutes
+Institute --> "1" Faculty : faculty
+Institute --> "*" ResearchAssociate : associates
+Lecturer --> "*" Course : courses
+ResearchAssociate <|-- Lecturer
+Participation --> "1" ResearchAssociate : associate
+Participation --> "1" Project : project
+Project --> "1" ProjectStatus : status
+Project --> "*" Participation : participations
+ResearchAssociate --> "*" Institute : institutes
+ResearchAssociate --> "*" Participation : participations
+Employee <|-- ResearchAssociate
+University --> "*" Employee : employees
+University --> "*" Faculty : faculties
+University --> "*" Institute : institutes
+University --> "*" Project : projects
+University --> "*" Course : courses
+@enduml

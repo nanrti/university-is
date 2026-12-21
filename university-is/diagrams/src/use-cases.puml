@@ -1,0 +1,40 @@
+@startuml
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam dpi 110
+left to right direction
+actor "Администратор" as admin
+actor "Декан" as dean
+actor "Научный\nсотрудник" as ra
+actor "Преподаватель" as lec
+ra <|-- lec
+rectangle "Университетская информационная система" {
+  usecase "UC01 Принять сотрудника" as U1
+  usecase "UC02 Создать факультет" as U2
+  usecase "UC03 Добавить кафедру" as U3
+  usecase "UC04 Назначить декана" as U4
+  usecase "UC05 Прикрепить сотрудника\nк кафедре" as U5
+  usecase "UC06 Создать проект" as U6
+  usecase "UC07 Записать участие\nв проекте" as U7
+  usecase "UC08 Изменить статус\nпроекта" as U8
+  usecase "UC09 Создать курс" as U9
+  usecase "UC10 Назначить преподавателя\nна курс" as U10
+  usecase "UC11 Просмотреть сведения\nоб университете" as U11
+  usecase "UC12 Загрузить пример\nданных" as U12
+}
+admin -- U1
+admin -- U2
+admin -- U3
+admin -- U4
+admin -- U5
+admin -- U12
+dean -- U5
+dean -- U10
+dean -- U11
+admin -- U11
+U6 -- ra
+U7 -- ra
+U8 -- ra
+U11 -- ra
+U9 -- lec
+@enduml

@@ -1,0 +1,26 @@
+@startuml
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam dpi 110
+title UC10 Назначить преподавателя на курс
+start
+:Ввести номер курса и социальный код;
+:University.assignLecturer();
+if (findCourse(): курс найден?) then (да)
+  if (findLecturer(): это преподаватель?) then (да)
+    if (Lecturer.checkCanTeach():\nкурс ещё не назначен?) then (да)
+      if (getWeeklyLoad() + getHours() <= 18?) then (да)
+        :Course.addLecturer():\nсвязать преподавателя и курс;
+        :Вывести «Выполнено»;
+        stop
+      else (нет)
+      endif
+    else (нет)
+    endif
+  else (нет)
+  endif
+else (нет)
+endif
+:Вывести сообщение об ошибке;
+stop
+@enduml

@@ -1,0 +1,51 @@
+@startuml
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam dpi 110
+hide empty methods
+abstract class Employee {
+  - ssNo : int
+  - name : String
+  - email : String
+  - {static} counter : int
+}
+class AdministrativeEmployee
+class ResearchAssociate {
+  - fieldOfStudy : String
+}
+class Lecturer
+class Faculty {
+  - name : String
+}
+class Institute {
+  - name : String
+  - address : String
+}
+class Project {
+  - name : String
+  - start : LocalDate
+  - end : LocalDate
+}
+class Participation {
+  - hours : int
+}
+class Course {
+  - id : int
+  - name : String
+  - hours : float
+}
+class University {
+  - name : String
+}
+Employee <|-- AdministrativeEmployee
+Employee <|-- ResearchAssociate
+ResearchAssociate <|-- Lecturer
+University "1" *-- "0..*" Faculty
+University "1" o-- "0..*" Employee
+Faculty "1" *-- "1..*" Institute
+Faculty "0..1" -right--- "+dean 1" Employee : < leads
+Institute "1..*" o-- "1..*" ResearchAssociate
+ResearchAssociate "1..*" -- "0..*" Project
+(ResearchAssociate, Project) .. Participation
+Lecturer "1..*" -- "1..*" Course : teaches >
+@enduml

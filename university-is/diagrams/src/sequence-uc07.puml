@@ -1,0 +1,28 @@
+@startuml
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam dpi 110
+title UC07 Записать участие в проекте (успешный сценарий)
+actor "Научный сотрудник" as A
+participant ":ConsoleApp" as C
+participant ":University" as U
+participant "p:Project" as P
+participant "a:ResearchAssociate" as R
+A -> C : команда 7, проект, код, часы
+activate C
+C -> U : addParticipation(projectName, ssNo, hours)
+activate U
+U -> U : findProject(projectName)
+U -> U : findAssociate(ssNo)
+U -> P : addParticipant(a, hours)
+activate P
+create participant "part:Participation" as T
+P -> T : Participation(a, p, hours)
+P -> R : addParticipation(part)
+P --> U : part
+deactivate P
+U --> C
+deactivate U
+C --> A : «Выполнено»
+deactivate C
+@enduml

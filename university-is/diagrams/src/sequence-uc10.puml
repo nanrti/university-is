@@ -1,0 +1,33 @@
+@startuml
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam dpi 110
+title UC10 Назначить преподавателя на курс (успешный сценарий)
+actor "Декан" as A
+participant ":ConsoleApp" as C
+participant ":University" as U
+participant "c:Course" as K
+participant "l:Lecturer" as L
+A -> C : команда 10, номер курса, код
+activate C
+C -> U : assignLecturer(courseId, ssNo)
+activate U
+U -> U : findCourse(courseId)
+U -> U : findLecturer(ssNo)
+U -> K : addLecturer(l)
+activate K
+K -> L : checkCanTeach(c)
+activate L
+L -> L : getWeeklyLoad()
+L -> K : getHours()
+K --> L : hours
+L --> K
+deactivate L
+K -> L : addCourse(c)
+K --> U
+deactivate K
+U --> C
+deactivate U
+C --> A : «Выполнено»
+deactivate C
+@enduml
